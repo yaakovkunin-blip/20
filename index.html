@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תחנת אומגה - הישרדות בחלל</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-section">
+                <h3>💨 חמצן</h3>
+                <div class="resource-bar">
+                    <div id="oxygenBar" class="bar oxygen-bar">100%</div>
+                </div>
+                <p id="oxygenText">100%</p>
+            </div>
+            
+            <div class="hud-section">
+                <h3>⚡ אנרגיה</h3>
+                <div class="resource-bar">
+                    <div id="energyBar" class="bar energy-bar">100%</div>
+                </div>
+                <p id="energyText">100%</p>
+            </div>
+            
+            <div class="hud-section">
+                <h3>🔥 ריאקטור</h3>
+                <div class="resource-bar">
+                    <div id="reactorBar" class="bar reactor-bar">100%</div>
+                </div>
+                <p id="reactorText">100%</p>
+            </div>
+
+            <div class="hud-section">
+                <h3>📡 מערכות</h3>
+                <div id="systemsList"></div>
+            </div>
+
+            <div class="hud-section">
+                <h3>⏱️ זמן</h3>
+                <p id="timeText">05:00</p>
+            </div>
+
+            <div class="hud-section">
+                <h3>🎯 משימות</h3>
+                <div id="tasksList"></div>
+            </div>
+
+            <div class="hud-section">
+                <h3>⭐ ניקוד</h3>
+                <p id="scoreText">0</p>
+            </div>
+
+            <div class="hud-section">
+                <h3>🎮 בקרה</h3>
+                <p style="font-size: 11px;">
+                    E = תיקון חירום
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div id="mainArea">
+            <canvas id="gameCanvas" width="1000" height="600"></canvas>
+        </div>
+
+        <!-- Alert System -->
+        <div id="alertBox" class="alert-box"></div>
+
+        <!-- Puzzle Panel -->
+        <div id="puzzlePanel" class="puzzle-panel hidden">
+            <div class="puzzle-content">
+                <h2 id="puzzleTitle">מערכת קריטית!</h2>
+                <p id="puzzleDescription"></p>
+                <div id="puzzleArea"></div>
+                <button id="solvePuzzleBtn" class="btn-primary">פתור (לחץ)</button>
+                <div id="puzzleTimer" class="puzzle-timer"></div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="game-over-screen hidden">
+            <div class="game-over-content">
+                <h1 id="gameOverTitle">התחנה הושמדה</h1>
+                <p id="gameOverText"></p>
+                <p>ניקוד סופי: <span id="finalScore">0</span></p>
+                <button id="restartBtn" class="btn-primary">הפעל מחדש משימה</button>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victoryScreen" class="victory-screen hidden">
+            <div class="victory-content">
+                <h1>המשימה הושלמה בהצלחה! 🎖️</h1>
+                <p>תחנת אומגה נשמרה!</p>
+                <p>ניקוד סופי: <span id="victoryScore">0</span></p>
+                <button id="newGameBtn" class="btn-primary">משימה חדשה</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="soundAlert" preload="auto"></audio>
+    <audio id="soundPuzzleStart" preload="auto"></audio>
+    <audio id="soundPuzzleSolve" preload="auto"></audio>
+    <audio id="soundGameOver" preload="auto"></audio>
+    <audio id="soundSuccess" preload="auto"></audio>
+    <audio id="bgMusic" preload="auto" loop></audio>
+
+    <script src="index.js"></script>
+</body>
+</html>
